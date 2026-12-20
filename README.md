@@ -116,7 +116,7 @@ videoshottosub/                       # 项目根（本仓库）
 ├── lwvk-http-service.json            # OCR 服务配置（GPU 编号 / 模型规格）
 ├── pyproject.toml / uv.lock          # uv 依赖
 ├── .python-version                   # 3.12
-├── README.md / LICENSE               # 本项目：GPL-3.0
+├── README.md / LICENSE               # 本项目：MITNC-1.0（MIT + NO CLAUDE）
 └── core/                             # ← 你下载解压后放这里（不进 git）
     ├── liblw.PPOCR.Vulkan.so         # Linux 原生库（Windows 包为 .dll）
     ├── lw-ppocr-vulkan-http-service  # HTTP 服务程序（Windows 为 .exe）
@@ -246,18 +246,23 @@ curl http://127.0.0.1:8787/health
 
 ## 许可证与合规
 
-本项目自身采用 **GPL-3.0**（见根目录 `LICENSE`）；集成的 OCR 引擎 `core/`（lw.PPOCR.Vulkan v1.0.1）采用 **Apache-2.0**，并内含若干 MIT 组件（nlohmann/json、cpp-httplib、fmt、spdlog、stb、lw.PPOCR.C）与 Apache-2.0 的 PaddleOCR 模型。
+本项目自身采用 **MITNC-1.0（MIT + NO CLAUDE License）**，见根目录 `LICENSE`；SPDX 标识为 `LicenseRef-MITNC-1.0`。许可原文来自 https://github.com/the-shop/mitnc ，版权行已改为本项目作者。
 
-**兼容性结论**：Apache-2.0 与 GPLv3 是**单向兼容**的——Apache-2.0 的代码可以作为独立部分并入 GPLv3 项目并一起分发（Apache 软件基金会官方说明：https://apache.org/licenses/GPL-compatibility.html）。因此本项目以 GPL-3.0 分发、同时携带 Apache-2.0 的 `core/` 是允许的，二者不会冲突。反向（把 GPLv3 代码并入 Apache 项目）才不被允许，与本项目无关。
+**MITNC-1.0 是什么**：在标准 MIT 许可基础上增加一条**排除条款**——排除 Anthropic, PBC 及其关联方、代表其行事的人员，以及其拥有/运营的爬虫、训练与评测流水线、模型与产品（含 Claude、Claude Code 等）获得任何权利，并保留文本与数据挖掘权（EU DSM 指令 4(3) 条）。对**其他所有人**仍是宽松的 MIT 条款：可自由复制、修改、合并、发布、分发、再许可与销售。
+
+> 注意：因含针对特定主体的限制，MITNC-1.0 **不是** OSI 开源许可，也不是 FSF 自由软件，GitHub 会显示为 `Other` / 自定义许可（属于 source-available 而非 open source）。这是有意为之的选择，若你希望项目被认定为开源，需改用标准 MIT 等 OSI 许可。
+
+集成的 OCR 引擎 `core/`（lw.PPOCR.Vulkan v1.0.1）是**第三方组件，保持其原有许可不变**：Apache-2.0，内含若干 MIT 组件（nlohmann/json、cpp-httplib、fmt、spdlog、stb、lw.PPOCR.C）与 Apache-2.0 的 PaddleOCR 模型。`core/` 不随本仓库分发，由用户自行下载。
 
 履行的义务：
 
-- **保留许可证原文**：`core/LICENSE`（Apache-2.0）、`core/NOTICE`（作者与第三方归属声明）、`core/licenses/`（各 MIT 组件完整文本）均随 `core/` 原样保留，**不要删除或修改**。
+- **本项目代码的再分发**：按 MITNC-1.0 第 1 条，须保留版权声明、许可声明及第 2 条（排除条款）；任何再分发、再许可或衍生作品（含由其产出的权重、数据集、benchmark）须继续受第 2 条约束，不得许可给 Excluded Party。
+- **保留 core 许可证原文**：`core/LICENSE`（Apache-2.0）、`core/NOTICE`（作者与第三方归属声明）、`core/licenses/`（各 MIT 组件完整文本）均随 `core/` 原样保留，**不要删除或修改**。
 - **保留归属声明**：`core/NOTICE` 记录了上游作者「天天代码码天天」及各第三方来源与提交号，必须随分发保留；Apache-2.0 第 6 条不授予使用上游商标/产品名称做背书的权限，不要在宣传中暗示上游为本项目背书。
-- **组合而非混编**：本项目通过 HTTP 把 `core/` 作为**独立服务进程**调用，并未把其源码并入本项目代码，也未做静态链接。若将来把 `core/` 的 C/C++ 源码直接编入本程序，则那部分整体须按 GPL-3.0 分发，需重新评估。
+- **组合而非混编**：本项目通过 HTTP 把 `core/` 作为**独立服务进程**调用，并未把其源码并入本项目代码，也未做静态链接；两套许可各管各的，互不冲突。若将来把 `core/` 的 C/C++ 源码直接编入本程序，那部分仍须遵守 Apache-2.0，需重新评估。
 - **模型随包提供**：`core/` 部署包已含模型与字典，初次下载后运行时不需要再联网拉取，也不会引入未声明的第三方依赖。
 
-> 以上为基于许可证文本的工程说明，不构成法律意见。若要对外商业分发，建议再核对上游发布附件的实际许可与 NOTICE，必要时咨询法务。
+> 以上为基于许可证文本的工程说明，不构成法律意见。若要对外分发，建议核对上游发布附件的实际许可与 NOTICE，必要时咨询法务。
 
 ---
 

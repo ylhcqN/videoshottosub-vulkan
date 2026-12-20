@@ -3,6 +3,8 @@ name = "videoshottosub"
 version = "0.1.0"
 description = "从视频抽帧并用 lw.PPOCR.Vulkan 做字幕 OCR"
 requires-python = ">=3.12"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 # HTTP 接入方案：Python 侧只用标准库（urllib/json/subprocess），
 # OCR 引擎在 core/ 的独立服务进程里，无需 paddleocr / numpy / onnxruntime。
 # Pillow 供 main2.py 抽帧预览与画框使用。
