@@ -112,6 +112,7 @@ videoshottosub/                       # 项目根（本仓库）
 ├── files.py                          # OCR 调度与结果写盘
 ├── batch.py                          # 批量调度
 ├── lwvk_client.py                    # HTTP 客户端（标准库）
+├── start-ocr.sh                      # OCR 服务启动脚本（先 cd 到自身目录再启动）
 ├── lwvk-http-service.json            # OCR 服务配置（GPU 编号 / 模型规格）
 ├── pyproject.toml / uv.lock          # uv 依赖
 ├── .python-version                   # 3.12
@@ -150,13 +151,16 @@ videoshottosub/                       # 项目根（本仓库）
 
 ### 4. 手动拉起 OCR 服务（每次使用前）
 
-**服务由用户手动启动，Python 脚本不会自动拉起。** 在一个终端里运行：
+**服务由用户手动启动，Python 脚本不会自动拉起。** 在一个终端里运行启动脚本：
 
 ```bash
-cd /path/to/videoshottosub  #改成你的videoshottosub目录
-LD_LIBRARY_PATH="$PWD/core:$LD_LIBRARY_PATH" \
-  ./core/lw-ppocr-vulkan-http-service --config ./lwvk-http-service.json
+# 直接用绝对路径即可：脚本会先 cd 到自身所在目录，再启动服务
+/path/to/videoshottosub/start-ocr.sh   # 改成你的 videoshottosub 目录
 ```
+
+脚本内部会先 `cd` 到**脚本所在目录**（不是你运行时所在的目录），因此从任何位置调用都能正确找到 `core/` 和配置；随后设置 `LD_LIBRARY_PATH` 并启动服务。若服务程序或配置缺失，脚本会给出明确报错。
+
+> Windows 用户请跳过本节，按文末「Windows 系统注意事项」用包内 `run-http-service.bat` 启动；`start-ocr.sh` 是 bash 脚本，Windows 不适用。
 
 看到 `HTTP service ready: http://127.0.0.1:8787` 即就绪。可验证：
 
