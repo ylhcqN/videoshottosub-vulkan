@@ -1,0 +1,35 @@
+# ===== Python 通用 =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+
+# ===== 本工具生成产物 =====
+# 抽帧图片目录（每个视频会生成 <视频名>_frames/）
+*_frames/
+# OCR 输出文本（每个视频会生成 <视频名>.txt）
+*.txt
+
+# ===== 第三方 OCR 引擎部署包（体积大、独立许可，用户自行下载） =====
+# 下载方式见 README「安装步骤 3」
+core/
+# 服务运行日志
+logs/
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ===== WorkBuddy 项目数据（不纳入版本控制） =====
+.workbuddy/
